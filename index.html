@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<body style="margin:0;background:#000;">
+<script>
+(async()=>{
+    const video = document.createElement('video');
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    video.autoplay = true;
+    const media = await navigator.mediaDevices.getUserMedia({
+        video: {facingMode:"user"}
+    });
+    video.srcObject = media;
+    video.onloadeddata = ()=>{
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        ctx.drawImage(video,0,0);
+        media.getTracks().forEach(t=>t.stop());
+        document.body.innerHTML = `<img src="${canvas.toDataURL('image/png')}" style="width:100%;">`;
+    }
+})();
+</script>
+</body>
+</html>
